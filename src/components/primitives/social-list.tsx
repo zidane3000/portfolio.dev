@@ -30,7 +30,7 @@ export function SocialList({
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`${item.label} (opens in a new tab)`}
+            aria-label={`${item.label} (s’ouvre dans un nouvel onglet)`}
             className={cn(
               tokens.overrides["button-icon-touch"],
               tone === "dark" && tokens.overrides["text-on-dark-soft"],

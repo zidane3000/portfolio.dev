@@ -59,8 +59,8 @@ export function Link({
       >
         {children}
         {/* Leading space: without it a screen reader reads
-            "Fiskil(opens in a new tab)" as one token. */}
-        <span className="sr-only"> (opens in a new tab)</span>
+            "Fiskil(s’ouvre dans un nouvel onglet)" as one token. */}
+        <span className="sr-only"> (s’ouvre dans un nouvel onglet)</span>
       </a>
     );
   }

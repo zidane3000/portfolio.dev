@@ -4,12 +4,12 @@ import type { IsoMonth, IsoMonthOrPresent } from "@/lib/duration";
 
 export const SECTION_IDS = [
   "hero",
-  "services",
+
   "about",
   "work",
   "stack",
   "experience",
-  "testimonials",
+
   "faq",
   "contact",
 ] as const;
@@ -51,7 +51,7 @@ export interface BandHeaderContent {
   readonly subhead?: string;
 }
 
-export type BrandIconName = "github" | "x";
+export type BrandIconName = "github" | "x" | "linkedin";
 
 export interface SocialLink {
   readonly label: string;
@@ -84,7 +84,7 @@ export interface SiteContent {
   readonly wordmark: string;
   readonly name: string;
   readonly jobTitle: string;
-  readonly url: `https://${string}`;
+  readonly url: `http://localhost:3000` | `https://${string}`;
   readonly title: string;
   readonly titleTemplate: string;
   readonly description: string;
@@ -94,7 +94,7 @@ export interface SiteContent {
   readonly ogImageAlt: string;
   readonly twitterTitle: string;
   readonly twitterDescription: string;
-  readonly twitterHandle: `@${string}`;
+
   readonly locale: string;
   // A CSS colour name, never a hex code: check-tokens fails the build on any
   // hex literal under src/.
@@ -149,7 +149,8 @@ export interface HeroTerminal {
 
 export interface HeroContent {
   readonly id: SectionId;
-  readonly eyebrow: string;
+  readonly languages: string;
+  readonly initials: string;
   readonly headlineLead: string;
   readonly wave: string;
   readonly headlineClaim: string;
@@ -157,8 +158,6 @@ export interface HeroContent {
   readonly primary: LinkItem;
   readonly secondary: LinkItem;
   readonly location: string;
-  readonly portrait: Photo;
-  readonly terminal: HeroTerminal;
 }
 
 // Logo files crop very differently — shosho is edge-to-edge letters, wingie

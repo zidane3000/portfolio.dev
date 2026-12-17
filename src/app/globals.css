@@ -388,3 +388,8 @@ body:has(dialog[open]) {
     scroll-behavior: auto !important;
   }
 }
+
+.skills-strip:has(input:checked) .skills-track,
+.skills-track:hover {
+  animation-play-state: paused;
+}

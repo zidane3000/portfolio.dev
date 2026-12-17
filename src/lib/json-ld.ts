@@ -1,5 +1,5 @@
 import { FAQ } from "@/content/faq";
-import { HERO } from "@/content/hero";
+
 import { SITE } from "@/content/site";
 import { TECH } from "@/content/tech";
 
@@ -11,10 +11,6 @@ const PERSON_ID = `${SITE.url}/#person`;
 const PROFILE_ID = `${SITE.url}/#profile`;
 const FAQ_ID = `${SITE.url}/#faqpage`;
 
-// StaticImageData.src is a build-hashed /_next/static/media/... path. Absolutising
-// it is required: schema.org consumers reject relative URLs.
-const absolute = (path: string): string => new URL(path, SITE.url).toString();
-
 export function buildPersonGraph(): JsonLdGraph {
   return {
     "@context": "https://schema.org",
@@ -22,7 +18,7 @@ export function buildPersonGraph(): JsonLdGraph {
     "@id": PROFILE_ID,
     url: SITE.url,
     name: SITE.title,
-    inLanguage: "en",
+    inLanguage: "fr",
     mainEntity: {
       "@type": "Person",
       "@id": PERSON_ID,
@@ -30,7 +26,7 @@ export function buildPersonGraph(): JsonLdGraph {
       jobTitle: SITE.jobTitle,
       description: SITE.description,
       url: SITE.url,
-      image: absolute(HERO.portrait.src.src),
+
       email: SITE.email,
       telephone: SITE.phoneLabel,
       address: {

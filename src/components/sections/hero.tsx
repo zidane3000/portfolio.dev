@@ -1,9 +1,7 @@
-import { MapPin } from "lucide-react";
+import { MapPin, UserRound } from "lucide-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
-import { BrandX } from "@/components/icons/brand/x";
-import { Avatar } from "@/components/primitives/avatar";
-import { Badge } from "@/components/primitives/badge";
+
 import { headingId } from "@/components/primitives/band-header";
 import { Button } from "@/components/primitives/button";
 import { Container } from "@/components/primitives/container";
@@ -11,9 +9,9 @@ import { Icon } from "@/components/primitives/icon";
 import { Link } from "@/components/primitives/link";
 import { Section } from "@/components/primitives/section";
 import { SocialList } from "@/components/primitives/social-list";
-import { TerminalFrame } from "@/components/primitives/terminal-frame";
+
 import { Text } from "@/components/primitives/text";
-import { TrustBar } from "@/components/sections/trust-bar";
+
 import { HERO } from "@/content/hero";
 import { SITE } from "@/content/site";
 import * as tokens from "@/design/tokens";
@@ -25,7 +23,7 @@ import { cn } from "@/lib/cn";
 // for the close glyph.
 const GLYPHS = {
   github: BrandGitHub,
-  x: BrandX,
+  linkedin: UserRound,
 } as const;
 
 // The one band that does not use BandHeader: it owns the page's single <h1>.
@@ -37,7 +35,12 @@ export function Hero() {
   }));
 
   return (
-    <Section id="hero" surface="canvas" labelledBy={headingId("hero")}>
+    <Section
+      className="py-12 lg:py-18"
+      id="hero"
+      surface="canvas"
+      labelledBy={headingId("hero")}
+    >
       <Container>
         <div className={tokens.layout["hero-grid"]}>
           <div
@@ -46,11 +49,6 @@ export function Hero() {
               "flex flex-col items-start gap-6",
             )}
           >
-            <div className="flex items-center gap-3">
-              <Avatar source={HERO.portrait} loading="eager" sizes="36px" />
-              <Badge>{HERO.eyebrow}</Badge>
-            </div>
-
             <Text
               as="h1"
               id={headingId("hero")}
@@ -74,19 +72,24 @@ export function Hero() {
                   </span>
                 </span>
               </span>
-              <span className="block">{HERO.headlineClaim}</span>
+            </Text>
+            <Text variant="title-lg" tone="ink">
+              {HERO.headlineClaim}
             </Text>
 
             <Text
               variant="body-md"
               className={cn(
                 tokens.overrides["hero-subhead"],
-                "max-w-xl text-pretty",
+                "max-w-2xl text-pretty",
               )}
             >
               {HERO.subhead}
             </Text>
 
+            <Text variant="body-md">
+              {HERO.languages}
+            </Text>
             <div className="flex flex-wrap items-center gap-3">
               <Button variant="primary" asChild>
                 <Link href={HERO.primary.href} variant="unstyled">
@@ -107,7 +110,7 @@ export function Hero() {
                   {HERO.location}
                 </Text>
               </p>
-              <p className="flex items-center gap-2 ml-1">
+              <p className="ml-1 flex items-center gap-2">
                 <span className="relative flex size-2 shrink-0">
                   {SITE.availability.available ? (
                     <span
@@ -138,19 +141,32 @@ export function Hero() {
           </div>
 
           <div
-            className={cn(tokens.layout["hero-col-mockup"], "lg:self-center")}
+            className={cn(
+              tokens.layout["hero-col-portrait"],
+              "order-first flex justify-center md:order-last md:justify-end",
+            )}
           >
-            {/* Real text, not a screenshot: search engines and screen readers
-                get the pitch. */}
-            <TerminalFrame
-              title={HERO.terminal.title}
-              lines={HERO.terminal.lines}
-            />
+            <div className="relative isolate h-72 w-68 max-w-full md:h-90 md:w-80">
+              <div
+                aria-hidden="true"
+                className={cn(
+                  tokens.overrides["portrait-back"],
+                  "absolute right-0 bottom-0 h-66 w-full md:h-80 md:w-70",
+                )}
+              />
+              <div
+                aria-hidden="true"
+                className={cn(
+                  tokens.overrides["portrait-front"],
+                  "absolute inset-x-4 top-0 flex h-66 items-center justify-center md:left-0 md:h-80 md:w-70",
+                )}
+              >
+                {HERO.initials}
+              </div>
+            </div>
           </div>
         </div>
       </Container>
-
-      <TrustBar />
     </Section>
   );
 }

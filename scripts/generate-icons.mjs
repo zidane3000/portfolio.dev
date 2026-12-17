@@ -64,7 +64,7 @@ async function renderMaster({ radius, inset, withDot = true }) {
                     color: CANVAS,
                     letterSpacing: -glyph * 0.04,
                   },
-                  children: "s",
+                  children: "z",
                 },
               },
               withDot === false

@@ -1,174 +1,94 @@
-import type { StaticImageData } from "next/image";
-
-import claudeLogo from "@/assets/images/tech/claude.svg";
-import claudecodeLogo from "@/assets/images/tech/claudecode.svg";
-import cursorLogo from "@/assets/images/tech/cursor.svg";
-import expressLogo from "@/assets/images/tech/express.svg";
-import figmaLogo from "@/assets/images/tech/figma.svg";
-import gitLogo from "@/assets/images/tech/git.svg";
-import javascriptLogo from "@/assets/images/tech/javascript.svg";
-import mcpLogo from "@/assets/images/tech/mcp.svg";
-import mongodbLogo from "@/assets/images/tech/mongodb.svg";
-import nestjsLogo from "@/assets/images/tech/nestjs.svg";
-import nextjsLogo from "@/assets/images/tech/nextjs.svg";
-import nodejsLogo from "@/assets/images/tech/nodejs.svg";
-import openaiLogo from "@/assets/images/tech/openai.svg";
-import playwrightLogo from "@/assets/images/tech/playwright.svg";
-import postgresqlLogo from "@/assets/images/tech/postgresql.svg";
-import reactLogo from "@/assets/images/tech/react.svg";
-import storybookLogo from "@/assets/images/tech/storybook.svg";
-import tailwindcssLogo from "@/assets/images/tech/tailwindcss.svg";
-import typescriptLogo from "@/assets/images/tech/typescript.svg";
-import vercelLogo from "@/assets/images/tech/vercel.svg";
-
 import type { TechContent } from "./types";
-
-// Next.js types every "*.svg" import as `any`, and a project-level override
-// does not stick (tried). This record is the one place that gets fixed.
-const LOGOS: Readonly<Record<string, StaticImageData>> = {
-  claude: claudeLogo,
-  claudecode: claudecodeLogo,
-  cursor: cursorLogo,
-  express: expressLogo,
-  figma: figmaLogo,
-  git: gitLogo,
-  javascript: javascriptLogo,
-  mcp: mcpLogo,
-  mongodb: mongodbLogo,
-  nestjs: nestjsLogo,
-  nextjs: nextjsLogo,
-  nodejs: nodejsLogo,
-  openai: openaiLogo,
-  playwright: playwrightLogo,
-  postgresql: postgresqlLogo,
-  react: reactLogo,
-  storybook: storybookLogo,
-  tailwindcss: tailwindcssLogo,
-  typescript: typescriptLogo,
-  vercel: vercelLogo,
-};
-
-// Cypress was removed from this band on purpose — it still appears in work.ts
-// as a fact about a past project. This band is only what I reach for now.
+import javaLogo from "@/assets/images/tech/java.svg";
+import springbootLogo from "@/assets/images/tech/spring-boot.svg";
+import phpLogo from "@/assets/images/tech/php.svg";
+import pythonLogo from "@/assets/images/tech/python.svg";
+import javascriptLogo from "@/assets/images/tech/javascript.svg";
+import reactLogo from "@/assets/images/tech/react.svg";
+import nextjsLogo from "@/assets/images/tech/nextjs.svg";
+import postgresqlLogo from "@/assets/images/tech/postgresql.svg";
+import mysqlLogo from "@/assets/images/tech/mysql.svg";
+import oracleLogo from "@/assets/images/tech/oracle.svg";
+import dockerLogo from "@/assets/images/tech/docker.svg";
+import gitlabLogo from "@/assets/images/tech/gitlab.svg";
+import mavenLogo from "@/assets/images/tech/maven.svg";
+import junitLogo from "@/assets/images/tech/junit.svg";
+import sonarqubeLogo from "@/assets/images/tech/sonarqube.svg";
 export const TECH = {
   header: {
     id: "stack",
-    eyebrow: "Stack",
-    heading: "The tools I reach for.",
-    subhead:
-      "A decade of picking things up and putting a few down. These are the ones I'd be happy to be judged on.",
+    eyebrow: "Compétences",
+    heading: "Mes outils de développement",
+    subhead: "Du code Java au déploiement sur Kubernetes.",
   },
   groups: [
     {
-      id: "ai",
-      title: "AI & Agents",
-      descriptor: "Building with models, not just around them.",
+      id: "backend",
+      title: "Back-end",
+      descriptor: "Services REST avec Quarkus et Spring Boot.",
       items: [
+        { name: "Java", href: "https://dev.java", logo: javaLogo },
         {
-          name: "Claude API",
-          href: "https://platform.claude.com/docs/en/api/overview",
-          logo: LOGOS.claude,
+          name: "Spring Boot",
+          href: "https://spring.io/projects/spring-boot",
+          logo: springbootLogo,
         },
-        {
-          name: "Claude Code",
-          href: "https://claude.com/product/claude-code",
-          logo: LOGOS.claudecode,
-        },
-        {
-          name: "Cursor",
-          href: "https://cursor.com/",
-          logo: LOGOS.cursor,
-        },
-        {
-          name: "MCP",
-          href: "https://modelcontextprotocol.io/",
-          logo: LOGOS.mcp,
-        },
-        {
-          name: "Vercel AI SDK",
-          href: "https://ai-sdk.dev/",
-          logo: LOGOS.vercel,
-        },
-        {
-          name: "OpenAI API",
-          href: "https://openai.com/api/",
-          logo: LOGOS.openai,
-        },
+        { name: "PHP", href: "https://php.net", logo: phpLogo },
+        { name: "Python", href: "https://python.org", logo: pythonLogo },
       ],
     },
     {
-      id: "frontend",
-      title: "Frontend",
-      descriptor: "Where most of my time goes.",
+      id: "web",
+      title: "Interfaces web",
+      descriptor: "Applications avec Vue.js, Nuxt et React.",
       items: [
         {
           name: "JavaScript",
-          href: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-          logo: LOGOS.javascript,
+          href: "https://developer.mozilla.org/fr/docs/Web/JavaScript",
+          logo: javascriptLogo,
         },
-        {
-          name: "TypeScript",
-          href: "https://www.typescriptlang.org/",
-          logo: LOGOS.typescript,
-        },
-        { name: "React", href: "https://react.dev/", logo: LOGOS.react },
-        { name: "Next.js", href: "https://nextjs.org/", logo: LOGOS.nextjs },
-        {
-          name: "Tailwind CSS",
-          href: "https://tailwindcss.com/",
-          logo: LOGOS.tailwindcss,
-        },
+        { name: "React", href: "https://react.dev", logo: reactLogo },
+        { name: "Next.js", href: "https://nextjs.org", logo: nextjsLogo },
       ],
     },
     {
-      id: "backend",
-      title: "Backend",
-      descriptor: "APIs, services, and the real-time bits.",
-      items: [
-        { name: "Node.js", href: "https://nodejs.org/en", logo: LOGOS.nodejs },
-        {
-          name: "Express",
-          href: "https://expressjs.com/",
-          logo: LOGOS.express,
-        },
-        { name: "NestJS", href: "https://nestjs.com/", logo: LOGOS.nestjs },
-      ],
-    },
-    {
-      id: "data",
-      title: "Data",
-      descriptor: "Relational when it should be, document when it shouldn't.",
+      id: "db",
+      title: "Bases de données",
+      descriptor: "Modélisation et accès aux données relationnelles.",
       items: [
         {
           name: "PostgreSQL",
-          href: "https://www.postgresql.org/",
-          logo: LOGOS.postgresql,
+          href: "https://postgresql.org",
+          logo: postgresqlLogo,
         },
+        { name: "MySQL", href: "https://mysql.com", logo: mysqlLogo },
         {
-          name: "MongoDB",
-          href: "https://www.mongodb.com/",
-          logo: LOGOS.mongodb,
+          name: "Oracle",
+          href: "https://oracle.com/database",
+          logo: oracleLogo,
         },
       ],
     },
     {
-      id: "design-tooling",
-      title: "Design & Tooling",
-      descriptor: "Build it, document it, test it, ship it.",
+      id: "ops",
+      title: "Déploiement et qualité",
+      descriptor: "Tests automatisés et intégration continue.",
       items: [
-        { name: "Figma", href: "https://www.figma.com/", logo: LOGOS.figma },
+        { name: "Docker", href: "https://docker.com", logo: dockerLogo },
+        { name: "GitLab", href: "https://gitlab.com", logo: gitlabLogo },
+        { name: "Maven", href: "https://maven.apache.org", logo: mavenLogo },
+        { name: "JUnit", href: "https://junit.org", logo: junitLogo },
         {
-          name: "Storybook",
-          href: "https://storybook.js.org/",
-          logo: LOGOS.storybook,
+          name: "SonarQube",
+          href: "https://sonarsource.com",
+          logo: sonarqubeLogo,
         },
-        {
-          name: "Playwright",
-          href: "https://playwright.dev/",
-          logo: LOGOS.playwright,
-        },
-        { name: "Git", href: "https://git-scm.com/", logo: LOGOS.git },
       ],
     },
   ],
 } as const satisfies TechContent;
+
+export const STRIP = {
+  pause: "Mettre le défilement des technologies en pause",
+  items: TECH.groups.flatMap((group) => [...group.items]),
+} as const;

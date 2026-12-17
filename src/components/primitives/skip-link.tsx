@@ -1,3 +1,4 @@
+import { SITE } from "@/content/site";
 import * as tokens from "@/design/tokens";
 import { cn } from "@/lib/cn";
 
@@ -14,7 +15,7 @@ export function SkipLink() {
         tokens.overrides["focus-ring"],
       )}
     >
-      Skip to main content
+      {SITE.skipLinkLabel}
     </a>
   );
 }

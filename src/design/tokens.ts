@@ -79,6 +79,13 @@ export const components = {
  *  indexes them by purpose, but this file is the source of truth for the
  *  class strings — check-tokens does not diff this map. */
 export const overrides = {
+  "portrait-back": "bg-gray-200",
+  "portrait-front":
+    "border-8 border-white bg-slate-900 text-white font-display text-8xl font-bold tracking-tight",
+  "tool-strip": "bg-gray-100 text-gray-800 text-sm font-medium",
+  "tool-toggle":
+    "bg-gray-100 text-gray-800 focus-within:ring-2 focus-within:ring-inset focus-within:ring-gray-700",
+
   wordmark:
     "font-display text-lg font-semibold tracking-tight text-neutral-900",
   "wordmark-dark":
@@ -225,9 +232,9 @@ export const overrides = {
 /** Only the six responsive collapses DESIGN.md itself names. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
-  "hero-grid": "grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16",
-  "hero-col-content": "lg:col-span-7",
-  "hero-col-mockup": "lg:col-span-5",
+  "hero-grid": "grid grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-16",
+  "hero-col-content": "md:col-span-7",
+  "hero-col-portrait": "md:col-span-5",
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
   "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
   "footer-grid": "grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4",

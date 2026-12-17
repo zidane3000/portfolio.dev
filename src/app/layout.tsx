@@ -1,6 +1,4 @@
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Analytics } from "@vercel/analytics/next";
-import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 
 import { SkipLink } from "@/components/primitives/skip-link";
@@ -45,8 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    site: SITE.twitterHandle,
-    creator: SITE.twitterHandle,
+
     title: SITE.twitterTitle,
     description: SITE.twitterDescription,
   },
@@ -77,7 +74,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html
-      lang="en"
+      lang="fr"
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-gray-700">
@@ -100,8 +97,6 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLdScript(buildFaqGraph()) }}
         />
-        <Analytics />
-        <SpeedInsights />
       </body>
       {gaId ? <GoogleAnalytics gaId={gaId} /> : null}
     </html>

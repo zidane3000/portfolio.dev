@@ -64,12 +64,13 @@ export function CtaBand() {
                 list semantics without it. */}
             <ul role="list" className="mt-4 flex flex-col items-center gap-3">
               {CTA.contacts.map((row) => (
-                <li key={row.id} className="flex items-center gap-3">
+                <li key={row.id} className="flex min-w-0 items-center gap-3">
                   <Icon icon={ROW_ICONS[row.id as keyof typeof ROW_ICONS]} />
                   <a
                     href={row.href}
                     className={cn(
                       tokens.overrides["contact-link"],
+                      "min-w-0 wrap-anywhere",
                       tokens.overrides["focus-ring-inline"],
                     )}
                   >

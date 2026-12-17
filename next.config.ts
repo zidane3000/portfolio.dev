@@ -1,6 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  ...(process.env.npm_lifecycle_event === "pages" && {
+    output: "export" as const,
+    images: { unoptimized: true },
+  }),
   // images.qualities stays at the v16 default [75]. Every image on this site is a
   // flat UI screenshot; 75 is ample, and a `quality` prop outside the allow-list
   // coerces silently rather than erroring, so widening it only hides mistakes.
@@ -44,4 +48,6 @@ const nextConfig: NextConfig = {
   },
 };
 
+// GitHub Pages serves static files and cannot apply Next server headers.
+if (nextConfig.output === "export") delete nextConfig.headers;
 export default nextConfig;

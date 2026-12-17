@@ -19,7 +19,7 @@ export default function GlobalError({
     // document itself: html/body, the stylesheet import above, and the font
     // variables — none are inherited here.
     <html
-      lang="en"
+      lang="fr"
       className={`${fontDisplay.variable} ${fontSans.variable} ${fontMono.variable} h-full antialiased`}
     >
       <body

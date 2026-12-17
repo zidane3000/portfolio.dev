@@ -6,54 +6,30 @@ export const FAQ = {
   header: {
     id: "faq",
     eyebrow: "FAQ",
-    heading: "Questions people ask before hiring me.",
-    subhead: "Short answers. Anything else, email me.",
+    heading: "Quelques précisions",
+    subhead: "Mon projet professionnel et ma façon de travailler.",
   },
   // Every <details> shares this name, so the browser closes one answer when
   // another opens — an accordion with zero JavaScript.
   groupName: "faq",
   items: [
     {
-      id: "how-we-work",
-      question: "How do we work together?",
+      id: "poste",
+      question: "Quel poste est-ce que je recherche ?",
       answer:
-        "A short call to pin down the real problem, then a written plan with milestones before I write any code. After that you get working software every week — not a status update.",
+        "Je recherche un poste d’ingénieur logiciel ou de développeur full stack, avec une composante Java et une équipe qui accorde du temps aux tests et à la qualité du code.",
     },
     {
-      id: "engagement-types",
-      question: "What kind of work do you take on?",
+      id: "migration",
+      question: "Comment sécuriser une migration Java ?",
       answer:
-        "Three kinds: a fixed project with a clear scope, a monthly retainer, or joining your team as an extra pair of hands. I'll build the whole thing or just the front end — your call.",
+        "Chez Kereval, j’ai écrit des tests de non-régression avec JUnit pour vérifier que le validateur produisait les mêmes résultats après le passage à Quarkus. J’ai aussi isolé les composants pour pouvoir les tester séparément.",
     },
     {
-      id: "ai",
-      question: "Can you build AI features?",
+      id: "langues",
+      question: "Dans quelles langues pouvons-nous échanger ?",
       answer:
-        "Yes — chat that streams, agents that use your tools, answers pulled from your own data. Built on the Claude and OpenAI APIs, with spend limits and tests in place before launch, not after the first bill.",
-    },
-    {
-      id: "design",
-      question: "I don't have a designer. Is that a problem?",
-      answer:
-        "No. Send a Figma file and it comes back as pixel-perfect code. No Figma? I'll put a clickable wireframe in front of you within a day, then build the real thing from your existing components.",
-    },
-    {
-      id: "stack",
-      question: "What do you build with?",
-      answer:
-        "React, Next.js and TypeScript on the front. Node with Express or NestJS and PostgreSQL behind it. If your stack is something else, tell me — I'd rather say it's not a fit than learn on your budget.",
-    },
-    {
-      id: "timezone",
-      question: "Where are you based, and will our hours overlap?",
-      answer:
-        "Ahmedabad, India — IST (UTC+5:30). That's a full working day with Europe, mornings with Australia, and the start of the day with the US East Coast. Slack and email day to day, calls when a call is faster.",
-    },
-    {
-      id: "getting-started",
-      question: "Are you free, and how do we start?",
-      answer:
-        "Yes, I'm taking on new work right now. Email reachsagarshah@gmail.com with what you're building and when you need it — if it's a fit, you get a plan and a timeline back; if it isn't, I'll say so.",
+        "En français, en anglais (niveau C1) ou en arabe, ma langue maternelle.",
     },
   ],
 } as const satisfies FaqContent;
