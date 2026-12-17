@@ -80,8 +80,7 @@ export const components = {
  *  class strings — check-tokens does not diff this map. */
 export const overrides = {
   "portrait-back": "bg-gray-200",
-  "portrait-front":
-    "border-8 border-white bg-slate-900 text-white font-display text-8xl font-bold tracking-tight",
+  "portrait-front": "border-8 border-white bg-gray-100",
   "tool-strip": "bg-gray-100 text-gray-800 text-sm font-medium",
   "tool-toggle":
     "bg-gray-100 text-gray-800 focus-within:ring-2 focus-within:ring-inset focus-within:ring-gray-700",

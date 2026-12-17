@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { MapPin, UserRound } from "lucide-react";
 
 import { BrandGitHub } from "@/components/icons/brand/github";
@@ -158,10 +159,17 @@ export function Hero() {
                 aria-hidden="true"
                 className={cn(
                   tokens.overrides["portrait-front"],
-                  "absolute inset-x-4 top-0 flex h-66 items-center justify-center md:left-0 md:h-80 md:w-70",
+                  "absolute inset-x-4 top-0 h-66 md:left-0 md:h-80 md:w-70",
                 )}
               >
-                {HERO.initials}
+                <Image
+                  src={HERO.portrait.src}
+                  alt={HERO.portrait.alt}
+                  fill
+                  loading="eager"
+                  sizes="(min-width: 768px) 280px, 240px"
+                  className="object-cover object-center"
+                />
               </div>
             </div>
           </div>

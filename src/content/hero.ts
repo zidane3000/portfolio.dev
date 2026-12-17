@@ -1,9 +1,10 @@
+import portrait from "@/assets/images/zidane-benlamlih.jpg";
 import type { HeroContent } from "./types";
 
 export const HERO = {
   id: "hero",
   languages: "Français · Anglais C1 · Arabe",
-  initials: "ZB",
+  portrait: { src: portrait, alt: "" },
   headlineLead: "Bonjour, je suis Zidane", // Separate from headlineLead so it can sit in its own span — animated by
   // CSS, hidden from screen readers.
   wave: "👋",

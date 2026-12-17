@@ -150,7 +150,7 @@ export interface HeroTerminal {
 export interface HeroContent {
   readonly id: SectionId;
   readonly languages: string;
-  readonly initials: string;
+  readonly portrait: Photo;
   readonly headlineLead: string;
   readonly wave: string;
   readonly headlineClaim: string;
