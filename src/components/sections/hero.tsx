@@ -37,7 +37,7 @@ export function Hero() {
 
   return (
     <Section
-      className="py-12 lg:py-18"
+      className="py-8 md:py-12 lg:py-18"
       id="hero"
       surface="canvas"
       labelledBy={headingId("hero")}
@@ -47,14 +47,14 @@ export function Hero() {
           <div
             className={cn(
               tokens.layout["hero-col-content"],
-              "flex flex-col items-start gap-6",
+              "flex flex-col items-start gap-4 md:gap-6",
             )}
           >
             <Text
               as="h1"
               id={headingId("hero")}
               variant="display-xl"
-              className="text-balance"
+              className="max-w-full text-balance wrap-anywhere"
             >
               <span className="block">
                 {HERO.headlineLead}{" "}
@@ -152,14 +152,14 @@ export function Hero() {
                 aria-hidden="true"
                 className={cn(
                   tokens.overrides["portrait-back"],
-                  "absolute right-0 bottom-0 h-66 w-full md:h-80 md:w-70",
+                  "absolute right-0 bottom-0 h-66 w-full max-w-full md:h-80 md:w-70",
                 )}
               />
               <div
                 aria-hidden="true"
                 className={cn(
                   tokens.overrides["portrait-front"],
-                  "absolute inset-x-4 top-0 h-66 md:left-0 md:h-80 md:w-70",
+                  "absolute inset-x-4 top-0 h-66 md:left-0 md:h-80 lg:w-70",
                 )}
               >
                 <Image

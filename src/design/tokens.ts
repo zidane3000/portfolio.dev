@@ -99,7 +99,7 @@ export const overrides = {
   "trust-caption":
     "text-xs font-medium leading-snug tracking-wide uppercase text-gray-700",
   // No other token is 18px + normal weight + muted (title-md is 18px but bold).
-  "hero-subhead": "text-lg font-normal leading-normal text-gray-500",
+  "hero-subhead": "text-base md:text-lg font-normal leading-relaxed text-gray-700",
   // WHITE BACKGROUNDS ONLY: gray-500 is 4.83:1 on white (passes AA) but 4.43:1
   // on neutral-100 (fails). On grey cards use the default gray-700 instead.
   "card-meta": "text-sm font-normal leading-normal text-gray-500",
@@ -231,9 +231,9 @@ export const overrides = {
 /** Only the six responsive collapses DESIGN.md itself names. Every other grid,
  *  flex and gap class is written directly in section files, on purpose. */
 export const layout = {
-  "hero-grid": "grid grid-cols-1 items-center gap-10 md:grid-cols-12 lg:gap-16",
-  "hero-col-content": "md:col-span-7",
-  "hero-col-portrait": "md:col-span-5",
+  "hero-grid": "grid grid-cols-1 items-center gap-7 md:grid-cols-12 md:gap-10 lg:gap-16",
+  "hero-col-content": "min-w-0 md:col-span-7",
+  "hero-col-portrait": "min-w-0 md:col-span-5",
   "feature-grid-3": "grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3",
   "feature-grid-2": "grid grid-cols-1 gap-6 md:grid-cols-2",
   "footer-grid": "grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4",

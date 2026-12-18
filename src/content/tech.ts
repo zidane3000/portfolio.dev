@@ -89,6 +89,7 @@ export const TECH = {
 } as const satisfies TechContent;
 
 export const STRIP = {
+  label: "Outils et technologies",
   pause: "Mettre le défilement des technologies en pause",
   items: TECH.groups.flatMap((group) => [...group.items]),
 } as const;

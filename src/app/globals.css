@@ -389,7 +389,13 @@ body:has(dialog[open]) {
   }
 }
 
-.skills-strip:has(input:checked) .skills-track,
-.skills-track:hover {
+.skills-strip:has(input:checked) .skills-track {
   animation-play-state: paused;
+}
+
+/* A tap on a touch screen must not leave the strip stuck in hover. */
+@media (hover: hover) {
+  .skills-track:hover {
+    animation-play-state: paused;
+  }
 }

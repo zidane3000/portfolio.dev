@@ -9,23 +9,24 @@ export function SkillsBar() {
     <div
       className={cn(overrides["tool-strip"], "skills-strip flex items-center")}
     >
-      <div className="min-w-0 flex-1 overflow-hidden motion-reduce:overflow-x-auto">
-        <div
-          aria-hidden="true"
-          className="skills-track flex w-max motion-safe:animate-marquee"
-        >
+      <div className="min-w-0 flex-1 motion-safe:overflow-hidden">
+        <div className="skills-track flex motion-safe:w-max motion-safe:animate-marquee">
           {[0, 1].map((copy) => (
-            <div
+            <ul
               key={copy}
+              role="list"
+              aria-hidden={copy === 1}
+              aria-label={STRIP.label}
               className={cn(
-                "flex shrink-0 items-center gap-14 py-6 pr-14",
+                "flex items-center gap-8 py-5 motion-safe:shrink-0 motion-safe:pr-8 md:gap-14 md:motion-safe:pr-14",
+                "motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-x-5 motion-reduce:gap-y-4 motion-reduce:px-4",
                 copy === 1 && "motion-reduce:hidden",
               )}
             >
               {STRIP.items.map((item) => (
-                <div
+                <li
                   key={item.name}
-                  className="flex items-center gap-3 whitespace-nowrap"
+                  className="flex items-center gap-2 whitespace-nowrap"
                 >
                   <Image
                     src={item.logo}
@@ -36,20 +37,20 @@ export function SkillsBar() {
                     className="size-9 object-contain"
                   />
                   <span>{item.name}</span>
-                </div>
+                </li>
               ))}
-            </div>
+            </ul>
           ))}
         </div>
       </div>
       <label
         className={cn(
           overrides["tool-toggle"],
-          "grid size-12 shrink-0 cursor-pointer place-items-center motion-reduce:hidden",
+          "relative grid size-12 shrink-0 cursor-pointer place-items-center motion-reduce:hidden",
         )}
       >
         <input
-          className="peer sr-only"
+          className="peer absolute inset-0 size-full cursor-pointer opacity-0"
           type="checkbox"
           aria-label={STRIP.pause}
         />
