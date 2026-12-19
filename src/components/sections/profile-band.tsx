@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 import { BandHeader, headingId } from "@/components/primitives/band-header";
 import { Badge } from "@/components/primitives/badge";
 import { Card } from "@/components/primitives/card";
@@ -5,6 +7,8 @@ import { Container } from "@/components/primitives/container";
 import { Section } from "@/components/primitives/section";
 import { Text } from "@/components/primitives/text";
 import type { Entry } from "@/content/profile";
+import { overrides } from "@/design/tokens";
+import { cn } from "@/lib/cn";
 
 export function ProfileBand({
   id,
@@ -45,9 +49,30 @@ export function ProfileBand({
                 {entry.title}
               </Text>
               <Text variant="body-md">{entry.summary}</Text>
+              {entry.preview && (
+                <details className="project-preview motion-reduce:hidden">
+                  <summary
+                    className={cn(
+                      "cursor-pointer py-3",
+                      overrides["focus-ring"],
+                    )}
+                  >
+                    {entry.preview.label}
+                  </summary>
+                  <div
+                    role="img"
+                    aria-label={entry.preview.alt}
+                    className="project-preview-image w-full"
+                    style={{
+                      "--preview-url": `url("${entry.preview.image.src}")`,
+                      aspectRatio: `${entry.preview.image.width} / ${entry.preview.image.height}`,
+                    } as CSSProperties}
+                  />
+                </details>
+              )}
               {entry.link && (
                 <a
-                  className="underline underline-offset-4"
+                  className={cn("underline underline-offset-4", overrides["focus-ring"])}
                   href={entry.link.href}
                 >
                   {entry.link.label}

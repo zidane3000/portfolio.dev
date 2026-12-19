@@ -399,3 +399,9 @@ body:has(dialog[open]) {
     animation-play-state: paused;
   }
 }
+/* Only request the GIF when the user opens the preview and allows motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .project-preview[open] > .project-preview-image {
+    background: var(--preview-url) center / contain no-repeat;
+  }
+}

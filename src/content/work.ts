@@ -1,3 +1,5 @@
+import filters from "@/assets/images/skillstack-filtres.gif";
+
 import type { Entry } from "./profile";
 export const WORK = {
   eyebrow: "Projets",
@@ -14,11 +16,16 @@ export const WORK = {
       title: "SkillStack",
       detail: "Planification d’équipe",
       summary:
-        "Lors du hackathon de l’ISTIC, notre équipe a créé un outil de planification. J’ai développé la recherche de profils par compétences, expérience et disponibilité dans l’API Java.",
+        "Lors du hackathon de l’ISTIC, j’ai contribué au backend de SkillStack en développant la recherche dans l’API de gestion des profils. La démo montre comment le filtre par compétence actualise le nombre de profils.",
       tags: ["Java 21", "Spring Boot", "PostgreSQL"],
+      preview: {
+        image: filters,
+        label: "Aperçu animé du filtre",
+        alt: "La sélection d’une compétence filtre la liste et met à jour le compteur de profils.",
+      },
       link: {
-        label: "Voir la démo de SkillStack ↗",
-        href: "https://github.com/zidane3000/zidane3000#skillstack--développement-backend",
+        label: "Voir la démo SkillStack (MP4) ↗",
+        href: "https://raw.githubusercontent.com/zidane3000/zidane3000/main/media/skillstack-filtres.mp4",
       },
     },
     {
